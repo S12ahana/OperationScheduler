@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Operation Scheduler</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<div class="container">
+<h2>Admin Dashboard</h2>
+
+<section>
+  <h3>Schedule Operation</h3>
+
+  <input id="date" type="date">
+  <input id="time" type="time">
+  <input id="ot" placeholder="OT Number">
+  <input id="doctor" placeholder="Doctor Name">
+  <input id="anesth" placeholder="Anesthesiologist">
+  <input id="nurses" placeholder="Nurses (comma separated)">
+  <textarea id="remarks" placeholder="Remarks"></textarea>
+
+  <button onclick="scheduleOperation()">Schedule</button>
+</section>
+
+<hr>
+
+<section>
+  <h3>View All Scheduled Operations</h3>
+  <button onclick="loadAll()">Load Schedules</button>
+  <div id="output"></div>
+</section>
+
+<script type="module">
+  import { addOperation, loadOperations } from "../js/admin.js";
+
+  window.scheduleOperation = () => {
+  const data = {
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+    otNumber: document.getElementById("ot").value,
+    doctor: document.getElementById("doctor").value,
+    anesthesiologist: document.getElementById("anesth").value,
+    nurses: document.getElementById("nurses").value,
+    remarks: document.getElementById("remarks").value
+  };
+  addOperation(data);
+};
+
+
+  window.loadAll = async () => {
+    const output = document.getElementById("output");
+    output.innerHTML = "";
+
+    const ops = await loadOperations();
+    ops.forEach(op => {
+      output.innerHTML += `
+        <p>
+          <b>Date:</b> ${op.date} |
+          <b>OT:</b> ${op.otNumber} |
+          <b>Doctor:</b> ${op.doctor}
+        </p>
+      `;
+    });
+  };
+</script>
+</div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 40px;
+  color: #2c2c2c;
+}
+
+
+h2 {
+  text-align: center;
+  color: #ffffff;
+  font-size: 32px;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+section {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  margin-bottom: 25px;
+  animation: fadeIn 0.6s ease;
+}
+
+section h3 {
+  margin-top: 0;
+  color: #5a3ea1;
+  border-left: 6px solid #667eea;
+  padding-left: 12px;
+  font-size: 22px;
+}
+
+section h4 {
+  color: #764ba2;
+  margin-top: 20px;
+}
+
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+
+button {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(118, 75, 162, 0.4);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+#schedule {
+  margin-top: 15px;
+}
+
+#schedule p {
+  background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-weight: 500;
+  border-left: 5px solid #667eea;
+}
+
+
+label {
+  font-weight: 600;
+  color: #5a3ea1;
+}
+
+section:last-of-type {
+  border-top: 6px solid #764ba2;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  section {
+    padding: 20px;
+  }
+}

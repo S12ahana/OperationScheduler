@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard | Operation Scheduler</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<h2>User Dashboard</h2>
+
+<section>
+  <h3>View Operation Schedules</h3>
+  <button onclick="viewSchedules()">Load Schedules</button>
+  <div id="schedule"></div>
+</section>
+
+<script type="module">
+  import { viewSchedules } from "../js/user.js";
+
+  window.viewSchedules = viewSchedules;
+</script>
+
+</body>
+</html>

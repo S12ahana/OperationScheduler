@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Operation Scheduler</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<div class="container">
+  <h2>Admin Dashboard</h2>
+
+  <!-- ===== Schedule Operation ===== -->
+  <section>
+    <h3>Schedule Operation</h3>
+
+    <input id="date" type="date">
+    <input id="time" type="time">
+    <input id="ot" placeholder="OT Number">
+    <input id="doctor" placeholder="Doctor Name">
+    <input id="anesth" placeholder="Anesthesiologist">
+    <input id="nurses" placeholder="Nurses (comma separated)">
+    <textarea id="remarks" placeholder="Remarks"></textarea>
+
+    <button onclick="scheduleOperation()">Schedule</button>
+  </section>
+
+  <hr>
+
+  <!-- ===== View Operations ===== -->
+  <section>
+    <h3>All Scheduled Operations</h3>
+    <button onclick="loadAll()">Load Operations</button>
+    <div id="output"></div>
+  </section>
+
+  <hr>
+
+  <!-- ===== User Appointments ===== -->
+  <section>
+    <h3>User Appointments</h3>
+    <div id="appointments"></div>
+  </section>
+
+</div>
+
+<script type="module">
+  import { addOperation, loadOperations } from "../js/admin.js";
+  import { db } from "../js/firebase.js";
+  import { collection, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  // Schedule operation
+  window.scheduleOperation = () => {
+    const data = {
+      date: document.getElementById("date").value,
+      time: document.getElementById("time").value,
+      otNumber: document.getElementById("ot").value,
+      doctor: document.getElementById("doctor").value,
+      anesthesiologist: document.getElementById("anesth").value,
+      nurses: document.getElementById("nurses").value,
+      remarks: document.getElementById("remarks").value
+    };
+    addOperation(data);
+  };
+
+  // Load operations and user appointments
+  window.loadAll = async () => {
+    const output = document.getElementById("output");
+    const appointmentsDiv = document.getElementById("appointments");
+
+    output.innerHTML = "";
+    appointmentsDiv.innerHTML = "";
+
+    const snapshot = await getDocs(collection(db, "operations"));
+    const ops = [];
+    const appts = [];
+    snapshot.forEach(docSnap => {
+      const data = { id: docSnap.id, ...docSnap.data() };
+      if (data.type === "OUT_PATIENT") {
+        appts.push(data);
+      } else {
+        ops.push(data);
+      }
+    });
+
+    // Display operations
+    ops.forEach(op => {
+      output.innerHTML += `
+        <div class="operation-card" id="op-${op.id}">
+          <p><b>Date:</b> ${op.date}</p>
+          <p><b>Time:</b> ${op.time}</p>
+          <p><b>OT:</b> ${op.otNumber}</p>
+          <p><b>Doctor:</b> ${op.doctor}</p>
+          <p><b>Anesthesiologist:</b> ${op.anesthesiologist}</p>
+          <p><b>Nurses:</b> ${op.nurses}</p>
+          <p><b>Remarks:</b> ${op.remarks}</p>
+          <button onclick="markCompleted('${op.id}')">Mark as Completed</button>
+        </div>
+      `;
+    });
+
+    // Display user appointments
+    appts.forEach(appt => {
+      appointmentsDiv.innerHTML += `
+        <div class="appointment-card">
+          <p><b>Date:</b> ${appt.date}</p>
+          <p><b>Time:</b> ${appt.time}</p>
+          <p><b>Doctor:</b> ${appt.doctor}</p>
+          <p><b>Patient:</b> ${appt.patientName}</p>
+          <p><b>Age:</b> ${appt.age}</p>
+          <p><b>Gender:</b> ${appt.gender}</p>
+          <p><b>Problem:</b> ${appt.problem}</p>
+        </div>
+      `;
+    });
+  };
+
+  window.markCompleted = async (docId) => {
+    await deleteDoc(doc(db, "operations", docId));
+    loadAll();
+  };
+
+</script>
+</body>
+</html>

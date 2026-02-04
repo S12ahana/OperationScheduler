@@ -1,0 +1,184 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 40px;
+  color: #2c2c2c;
+}
+
+/* =========================
+   PAGE TITLE
+========================= */
+h2 {
+  text-align: center;
+  color: #ffffff;
+  font-size: 32px;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+section {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  margin-bottom: 25px;
+  animation: fadeIn 0.6s ease;
+}
+
+section h3 {
+  margin-top: 0;
+  color: #5a3ea1;
+  border-left: 6px solid #667eea;
+  padding-left: 12px;
+  font-size: 22px;
+}
+
+section h4 {
+  color: #764ba2;
+  margin-top: 20px;
+}
+
+/* =========================
+   INPUTS & SELECT
+========================= */
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(118, 75, 162, 0.4);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* =========================
+   APPOINTMENT CARDS
+========================= */
+.outpatient-card {
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  margin-bottom: 15px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.outpatient-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.outpatient-card p {
+  margin-bottom: 8px;
+  font-size: 14.5px;
+}
+
+.outpatient-card b {
+  color: #1d2671;
+}
+
+/* =========================
+   SCHEDULE DISPLAY
+========================= */
+#schedule {
+  margin-top: 15px;
+}
+
+#schedule p {
+  background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-weight: 500;
+  border-left: 5px solid #667eea;
+}
+
+/* =========================
+   LABELS
+========================= */
+label {
+  font-weight: 600;
+  color: #5a3ea1;
+}
+
+/* =========================
+   PATIENT DETAILS BOX
+========================= */
+section:last-of-type {
+  border-top: 6px solid #764ba2;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  section {
+    padding: 20px;
+  }
+}

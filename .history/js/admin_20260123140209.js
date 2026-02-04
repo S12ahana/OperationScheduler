@@ -1,0 +1,17 @@
+import { db } from "./firebase.js";
+import { collection, addDoc, getDocs } 
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { logAction } from "./logger.js";
+
+export async function addOperation(data) {
+  await addDoc(collection(db, "operations"), data);
+  logAction("Operation Scheduled", "Admin");
+  alert("Operation Scheduled Successfully");
+}
+
+export async function loadOperations() {
+  const snapshot = await getDocs(collection(db, "operations"));
+  snapshot.forEach(doc => {
+    console.log(doc.data());
+  });
+}

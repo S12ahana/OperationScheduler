@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Operation Scheduler</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <style>
+    .dashboard {
+      display: flex;
+      gap: 20px;
+    }
+    .main {
+      flex: 3;
+    }
+    .side {
+      flex: 1;
+      background: #f7f7f7;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .operation-card, .outpatient-card {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      background: white;
+    }
+    .outpatient-card {
+      border-left: 4px solid #4caf50;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <h2>Admin Dashboard</h2>
+
+  <!-- ======================
+       SCHEDULE OPERATION
+  ====================== -->
+  <section>
+    <h3>Schedule Operation</h3>
+
+    <input id="date" type="date">
+    <input id="time" type="time">
+    <input id="ot" placeholder="OT Number">
+    <input id="doctor" placeholder="Doctor Name">
+    <input id="anesth" placeholder="Anesthesiologist">
+    <input id="nurses" placeholder="Nurses (comma separated)">
+    <textarea id="remarks" placeholder="Remarks"></textarea>
+
+    <button onclick="scheduleOperation()">Schedule</button>
+  </section>
+
+  <hr>
+
+  <!-- ======================
+       DASHBOARD VIEW
+  ====================== -->
+  <section class="dashboard">
+
+    <!-- MAIN: OPERATIONS -->
+    <div class="main">
+      <h3>Scheduled Operations</h3>
+      <button onclick="loadAll()">Load Schedules</button>
+      <div id="operations"></div>
+    </div>
+
+    <!-- SIDE: OUT PATIENTS -->
+    <div class="side">
+      <h3>Out Patients</h3>
+      <div id="outpatients"></div>
+    </div>
+
+  </section>
+</div>
+
+<script type="module">
+  import { db } from "../js/firebase.js";
+  import { collection, addDoc, getDocs, deleteDoc, doc }
+  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  /* ======================
+     SCHEDULE OPERATION
+  ====================== */
+  window.scheduleOperation = async () => {
+    const data = {
+      type: "OPERATION",
+      date: document.getElementById("date").value,
+      time: document.getElementById("time").value,
+      otNumber: document.getElementById("ot").value,
+      doctor: document.getElementById("doctor").value,
+      anesthesiologist: document.getElementById("anesth").value,
+      nurses: document.getElementById("nurses").value,
+      remarks: document.getElementById("remarks").value
+    };
+
+    await addDoc(collection(db, "operations"), data);
+    alert("Operation Scheduled Successfully");
+    loadAll();
+  };
+
+  /* ======================
+     LOAD OPERATIONS + OP
+  ====================== */
+  window.loadAll = async () => {
+    const operationsDiv = document.getElementById("operations");
+    const outpatientsDiv = document.getElementById("outpatients");
+
+    operationsDiv.innerHTML = "";
+    outpatientsDiv.innerHTML = "";
+
+    const snapshot = await getDocs(collection(db, "operations"));
+    const data = [];
+    snapshot.forEach(docSnap =>
+      data.push({ id: docSnap.id, ...docSnap.data() })
+    );
+
+    data.forEach(op => {
+
+      // ADMIN OPERATIONS
+      if (op.type === "OPERATION") {
+        operationsDiv.innerHTML += `
+          <div class="operation-card">
+            <p><b>Date:</b> ${op.date}</p>
+            <p><b>Time:</b> ${op.time}</p>
+            <p><b>OT:</b> ${op.otNumber}</p>
+            <p><b>Doctor:</b> ${op.doctor}</p>
+            <p><b>Anesthesiologist:</b> ${op.anesthesiologist}</p>
+            <p><b>Nurses:</b> ${op.nurses}</p>
+            <p><b>Remarks:</b> ${op.remarks}</p>
+            <button onclick="markCompleted('${op.id}')">
+              Mark as Completed
+            </button>
+          </div>
+        `;
+      }
+
+      // OUT PATIENT BOOKINGS (USER)
+      if (op.type === "OUT_PATIENT") {
+        outpatientsDiv.innerHTML += `
+          <div class="outpatient-card">
+            <p><b>Date:</b> ${op.date}</p>
+            <p><b>Time:</b> ${op.time}</p>
+            <p><b>Doctor:</b> ${op.doctor}</p>
+            <small style="color:gray;">Booked by User</small>
+          </div>
+        `;
+      }
+    });
+  };
+
+  /* ======================
+     MARK COMPLETED
+  ====================== */
+  window.markCompleted = async (docId) => {
+    await deleteDoc(doc(db, "operations", docId));
+    loadAll();
+  };
+</script>
+
+</body>
+</html>

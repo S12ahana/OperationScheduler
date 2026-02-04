@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard | Operation Scheduler</title>
+  <link rel="stylesheet" href="../css/user.css">
+</head>
+<body>
+
+<h2>User Dashboard</h2>
+
+<section>
+  <h3>Search Doctor</h3>
+  <input type="text" id="doctorName" placeholder="Enter doctor name">
+  <input type="date" id="doctorDate">
+  <button id="viewBtn">View Schedules</button>
+</section>
+
+<section>
+  <h3>Available Schedules</h3>
+  <div id="schedule"></div>
+</section>
+
+<section>
+  <h3>Book an Appointment</h3>
+  <label for="selectSchedule">Select a schedule:</label>
+  <select id="selectSchedule"></select>
+  <button onclick="bookAppointment()">Book Now</button>
+</section>
+
+<script type="module">
+  import { searchDoctor, bookAppointment } from "../js/user.js";
+
+  window.viewSchedules = viewSchedules;
+ window.bookAppointment = bookAppointment;
+</script>
+
+</body>
+</html>

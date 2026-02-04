@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Operation Scheduler</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<div class="container">
+<h2>Admin Dashboard</h2>
+
+<section>
+  <h3>Schedule Operation</h3>
+
+  <input id="date" type="date">
+  <input id="time" type="time">
+  <input id="ot" placeholder="OT Number">
+  <input id="doctor" placeholder="Doctor Name">
+  <input id="anesth" placeholder="Anesthesiologist">
+  <input id="nurses" placeholder="Nurses (comma separated)">
+  <textarea id="remarks" placeholder="Remarks"></textarea>
+
+  <button onclick="scheduleOperation()">Schedule</button>
+</section>
+
+<hr>
+
+<section>
+  <h3>View All Scheduled Operations</h3>
+  <button onclick="loadAll()">Load Schedules</button>
+  <div id="output"></div>
+</section>
+
+<script type="module">
+  import { addOperation, loadOperations } from "../js/admin.js";
+
+  window.scheduleOperation = () => {
+  const data = {
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+    otNumber: document.getElementById("ot").value,
+    doctor: document.getElementById("doctor").value,
+    anesthesiologist: document.getElementById("anesth").value,
+    nurses: document.getElementById("nurses").value,
+    remarks: document.getElementById("remarks").value
+  };
+  addOperation(data);
+};
+
+
+  import { db } from "../js/firebase.js";
+import { collection, getDocs, deleteDoc, doc } 
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+window.loadAll = async () => {
+  const output = document.getElementById("output");
+  output.innerHTML = "";
+
+  const snapshot = await getDocs(collection(db, "operations"));
+  const ops = [];
+  snapshot.forEach(docSnap => ops.push({ id: docSnap.id, ...docSnap.data() }));
+
+  ops.forEach((op) => {
+    output.innerHTML += `
+      <div class="operation-card" id="op-${op.id}">
+        <p><b>Date:</b> ${op.date}</p>
+        <p><b>Time:</b> ${op.time}</p>
+        <p><b>OT:</b> ${op.otNumber}</p>
+        <p><b>Doctor:</b> ${op.doctor}</p>
+        <p><b>Anesthesiologist:</b> ${op.anesthesiologist}</p>
+        <p><b>Nurses:</b> ${op.nurses}</p>
+        <p><b>Remarks:</b> ${op.remarks}</p>
+        <button onclick="markCompleted('${op.id}')">Mark as Completed</button>
+      </div>
+    `;
+  });
+};
+
+window.markCompleted = async (docId) => {
+  await deleteDoc(doc(db, "operations", docId)); // delete the operation
+  loadAll(); // reload the list
+};
+
+
+</script>
+</div>
+</body>
+</html>

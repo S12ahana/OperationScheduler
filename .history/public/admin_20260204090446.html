@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Operation Scheduler</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<div class="container">
+  <h2>Admin Dashboard</h2>
+
+
+  <section>
+    <h3>Schedule Operation</h3>
+    <input id="date" type="date">
+    <input id="time" type="time">
+    <input id="ot" placeholder="OT Number">
+    <input id="doctor" placeholder="Doctor Name">
+    <input id="anesth" placeholder="Anesthesiologist">
+    <input id="nurses" placeholder="Nurses (comma separated)">
+    <textarea id="remarks" placeholder="Remarks"></textarea>
+    <button onclick="scheduleOperation()">Schedule</button>
+  </section>
+
+  <hr>
+
+
+  <section>
+    <h3>View All Scheduled Operations</h3>
+    <button onclick="loadAll()">Load Schedules</button>
+    <div id="operations"></div>
+  </section>
+
+  <hr>
+
+  <!-- User Appointments -->
+  <section>
+    <h3>User Appointments</h3>
+    <button onclick="loadAppointments()">Load User Appointments</button>
+    <div id="outpatients"></div>
+  </section>
+
+<script type="module">
+import { addOperation, loadOperations, loadUserAppointments, markCompleted } from "../js/admin.js";
+
+// Schedule operation
+window.scheduleOperation = () => {
+  const data = {
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+    otNumber: document.getElementById("ot").value,
+    doctor: document.getElementById("doctor").value,
+    anesthesiologist: document.getElementById("anesth").value,
+    nurses: document.getElementById("nurses").value,
+    remarks: document.getElementById("remarks").value
+  };
+  addOperation(data);
+};
+
+// Load all operations (for operations section)
+window.loadAll = async () => {
+  const operationsDiv = document.getElementById("operations");
+  operationsDiv.innerHTML = "";
+
+  const { operations } = await loadOperations();
+
+  operations.forEach(op => {
+    operationsDiv.innerHTML += `
+      <div class="operation-card">
+        <p><b>Date:</b> ${op.date}</p>
+        <p><b>Time:</b> ${op.time}</p>
+        <p><b>OT:</b> ${op.otNumber}</p>
+        <p><b>Doctor:</b> ${op.doctor}</p>
+        <p><b>Anesthesiologist:</b> ${op.anesthesiologist}</p>
+        <p><b>Nurses:</b> ${op.nurses}</p>
+        <p><b>Remarks:</b> ${op.remarks}</p>
+        <button onclick="markCompleted('${op.id}')">Mark as Completed</button>
+      </div>
+    `;
+  });
+};
+
+// Load only user appointments (for user appointments section)
+// Load user appointments
+window.loadAppointments = async () => {
+  const outpatientsDiv = document.getElementById("outpatients");
+  outpatientsDiv.innerHTML = "";
+
+  const appointments = await loadUserAppointments();
+
+  appointments.forEach(appt => {
+    outpatientsDiv.innerHTML += `
+      <div class="operation-card">
+        <p><b>Date:</b> ${appt.date}</p>
+        <p><b>Time:</b> ${appt.time}</p>
+        <p><b>Doctor:</b> ${appt.doctor}</p>
+        <p><b>Patient:</b> ${appt.patientName || "N/A"}</p>
+        <p><b>Age:</b> ${appt.age || "N/A"}</p>
+        <p><b>Gender:</b> ${appt.gender || "N/A"}</p>
+        <p><b>Problem:</b> ${appt.problem || "N/A"}</p>
+      </div>
+    `;
+  });
+};
+</script>
+</div>
+</body>
+</html>

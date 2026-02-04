@@ -1,0 +1,37 @@
+body {
+  background: #f4f7fb;
+  font-family: "Segoe UI", Arial, sans-serif;
+  padding: 30px;
+}
+
+h2 {
+  color: #37474f;
+}
+
+.dashboard {
+  max-width: 900px;
+  margin: auto;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+button {
+  background: #37474f;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+#schedule p {
+  background: #f1f1f1;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Operation Scheduler</title>
+<link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>Login</h2>
+
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+
+    <select>
+      <option>Select Role</option>
+      <option>Admin</option>
+      <option>User</option>
+    </select>
+
+    <button>Login</button>
+   <a href="register.html">New user? Register here</a>
+
+  <script type="module">
+  import { login } from "../js/auth.js";
+
+  window.loginUser = () => {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+   
+
+    login(email, password);
+  };
+</script>
+
+
+</div>
+</body>
+</html>
+

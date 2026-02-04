@@ -1,0 +1,86 @@
+body {
+  background: #eef2f5;
+  font-family: "Segoe UI", Arial, sans-serif;
+  padding: 30px;
+}
+
+h2 {
+  color: #0b3c5d;
+  margin-bottom: 20px;
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: auto;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #0b3c5d;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #072a40;
+}
+
+#output p {
+  padding: 10px;
+  border-left: 4px solid #0b3c5d;
+  margin-bottom: 10px;
+  background: #f9f9f9;
+}
+#output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.operation-card {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  padding: 15px;
+  width: 250px; /* small container width */
+  transition: transform 0.2s;
+}
+
+.operation-card:hover {
+  transform: scale(1.03);
+}
+
+.operation-card b {
+  color: #0b3c5d;
+}
+
+
+.operation-card.completed {
+  background: #ffe5e5; /* light red background */
+  color: #a10000;       /* dark red text */
+  border: 1px solid #a10000;
+}
+
+.operation-card.completed button {
+  display: none; /* hide the button */
+}
+
+

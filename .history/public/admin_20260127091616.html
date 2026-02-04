@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Admin Dashboard</h2>
+
+<!-- ================= OPERATION SCHEDULING ================= -->
+<section>
+  <h3>Schedule Operation</h3>
+
+  <input id="date" type="date">
+  <input id="time" type="time">
+  <input id="ot" placeholder="OT Number">
+  <input id="doctor" placeholder="Doctor Name">
+  <input id="anesth" placeholder="Anesthesiologist">
+  <input id="nurses" placeholder="Nurses">
+  <textarea id="remarks" placeholder="Remarks"></textarea>
+
+  <button onclick="scheduleOperation()">Schedule</button>
+</section>
+
+<hr>
+
+<!-- ================= VIEW ================= -->
+<section>
+  <button onclick="loadAll()">Load All</button>
+
+  <h3>Scheduled Operations</h3>
+  <div id="operations"></div>
+
+  <h3>Out Patients</h3>
+  <div id="outpatients"></div>
+</section>
+
+</div>
+
+<script type="module">
+import {
+  addOperation,
+  loadAllOperations,
+  removeOperation
+} from "../js/admin.js";
+
+window.scheduleOperation = async () => {
+  const data = {
+    date: date.value,
+    time: time.value,
+    otNumber: ot.value,
+    doctor: doctor.value,
+    anesthesiologist: anesth.value,
+    nurses: nurses.value,
+    remarks: remarks.value
+  };
+  await addOperation(data);
+};
+
+window.loadAll = async () => {
+  const opsDiv = document.getElementById("operations");
+  const opDiv = document.getElementById("outpatients");
+
+  opsDiv.innerHTML = "";
+  opDiv.innerHTML = "";
+
+  const data = await loadAllOperations();
+
+  data.forEach(op => {
+    if (op.type === "OPERATION") {
+      opsDiv.innerHTML += `
+        <div class="card">
+          <b>${op.date}</b> | ${op.time}<br>
+          Doctor: ${op.doctor}<br>
+          OT: ${op.otNumber}<br>
+          <button onclick="deleteItem('${op.id}')">Completed</button>
+        </div>
+      `;
+    }
+
+    if (op.type === "OUT_PATIENT") {
+      opDiv.innerHTML += `
+        <div class="card outpatient">
+          <b>${op.date}</b> | ${op.time}<br>
+          Doctor: ${op.doctor}<br>
+          Patient: ${op.patientName}<br>
+          Problem: ${op.problem}
+        </div>
+      `;
+    }
+  });
+};
+
+window.deleteItem = async (id) => {
+  await removeOperation(id);
+  loadAll();
+};
+</script>
+
+</body>
+</html>
